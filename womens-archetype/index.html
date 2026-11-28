@@ -115,7 +115,7 @@ function renderPaywall(){show(document.getElementById("pwphone"),st.pw==="a"?`im
 function renderPdf(){const pages=[...Array(14)].map((_,k)=>`img/report/the-${st.a}-p${String(k+1).padStart(2,"0")}.jpg`);
  document.getElementById("pages").innerHTML=pages.map((p,k)=>`<img id="pg${k}" src="${p}" loading="lazy" alt="стр. ${k+1}">`).join("");
  document.getElementById("thumbs").innerHTML=pages.map((p,k)=>`<img src="${p}" loading="lazy" onclick="document.getElementById('pg${k}').scrollIntoView({behavior:'smooth'})">`).join("");
- document.getElementById("pdfname").textContent=`${name()} · 14 страниц A4`;document.getElementById("pdfdl").href=`pdf/the-${st.a}.pdf`;}
+ document.getElementById("pdfname").textContent=`${name()} · PDF A4`;document.getElementById("pdfdl").href=`pdf/the-${st.a}.pdf`;}
 function render(){document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===st.t));
  ["first","funnel","paywall","pdf"].forEach(t=>document.getElementById("v-"+t).classList.toggle("hidden",t!==st.t));chips();
  ({first:renderFirst,funnel:renderFunnel,paywall:renderPaywall,pdf:renderPdf})[st.t]();save();}
