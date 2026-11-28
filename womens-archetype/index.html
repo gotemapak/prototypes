@@ -18,7 +18,7 @@ h1 small{font-weight:400;color:#6b7690;margin-left:6px}
 .chips button.on{background:#1b2333;border-color:#1b2333;color:#fff}
 main{padding:16px;display:flex;gap:24px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
 .phone{width:393px;max-width:100%;height:852px;max-height:calc(100vh - 150px);overflow-y:auto;border-radius:28px;background:#fff;box-shadow:0 8px 30px rgba(20,40,90,.15);border:6px solid #1b2333}
-.phone img{display:block;width:100%}
+.phone{position:relative}.phone img{display:block;width:100%}
 .col{display:flex;flex-direction:column;align-items:center;gap:8px}
 .cap{font-weight:600}
 .note{color:#6b7690;font-size:13px;max-width:393px}
@@ -65,7 +65,7 @@ main{padding:16px;display:flex;gap:24px;flex-wrap:wrap;justify-content:center;al
     </div>
     <div class="phone" id="fphone"></div>
     <div class="ctrl"><select id="fjump"></select></div>
-    <p class="note">Нажми на экран — следующий шаг (или ← →). В конце — пейвол выбранного вверху архетипа, потом «таймер истёк» и success после покупки.</p>
+    <p class="note">Нажми на экран — следующий шаг (или ← →). На вопросах-утверждениях нажми на круг — над кругами появится выбранный ответ. В конце — пейвол выбранного вверху архетипа, потом «таймер истёк» и success после покупки.</p>
   </div>
 </main>
 
@@ -104,6 +104,13 @@ function save(){location.replace("#"+[st.t,st.a,st.v,st.i,st.pw].join("/"));}
 function load(){const p=location.hash.slice(1).split("/");if(p[0])st.t=p[0];if(p[1]&&A.some(x=>x[0]===p[1]))st.a=p[1];if(p[2])st.v=p[2];if(p[3])st.i=+p[3]||0;if(p[4])st.pw=p[4];}
 function chips(){const c=document.getElementById("chips");c.innerHTML=A.map(([k,n])=>`<button data-a="${k}" class="${k===st.a?"on":""}">${n}</button>`).join("");c.classList.toggle("hidden",st.t==="first");}
 function show(ph,s){ph.innerHTML=`<img src="${s}" alt="">`;ph.scrollTop=0;}
+const LY={};"Q1 Q2 Q3 Q4 Q5 Q6 Q7 Q8 Q9 Q10 Q12 Q13 Q14 Q18 Q20 Q22 Q23 Q24 Q26 Q27 Q30".split(" ").forEach(q=>LY[q]=435);"Q15 Q17 Q19 Q29".split(" ").forEach(q=>LY[q]=424);
+const ANS=["strongly-agree","agree","neutral","disagree","strongly-disagree"],ANSX=[66,136,196,256,326];
+let busy=false;
+function likert(ph,q,e){const Y=LY[q];if(Y===undefined)return false;const im=ph.querySelector("img");const r=im.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*393,y=(e.clientY-r.top)/r.width*393;
+ if(x<40||x>353||y<Y+40||y>Y+125)return false;let k=0;ANSX.forEach((c,i)=>{if(Math.abs(x-c)<Math.abs(x-ANSX[k]))k=i;});
+ ph.querySelector(".ans")?.remove();ph.insertAdjacentHTML("beforeend",`<img class="ans" src="img/answer/${ANS[k]}.png" style="position:absolute;left:${40/393*100}%;width:${313/393*100}%">`);
+ const a=ph.querySelector(".ans");a.style.top=(Y/393*im.offsetWidth)+"px";busy=true;setTimeout(()=>{busy=false;step(1);},700);return true;}
 function renderFirst(){document.querySelectorAll("#v-first .phone").forEach(ph=>{if(!ph.dataset.i)ph.dataset.i=0;const q=ph.dataset.seq.split(",");show(ph,img(q[+ph.dataset.i]));ph.onclick=()=>{ph.dataset.i=(+ph.dataset.i+1)%q.length;show(ph,img(q[+ph.dataset.i]));};});}
 function renderFunnel(){const q=seq();st.i=Math.max(0,Math.min(st.i,q.length-1));const s=q[st.i];show(document.getElementById("fphone"),src(s));
  document.getElementById("fpos").textContent=`${st.i+1} / ${q.length}`;document.getElementById("fv").value=st.v;
@@ -123,7 +130,7 @@ document.getElementById("tabs").onclick=e=>{if(e.target.dataset.t){st.t=e.target
 document.getElementById("chips").onclick=e=>{if(e.target.dataset.a){st.a=e.target.dataset.a;render();}};
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const [x,y,k]=b.dataset.go.split(",");const ph=document.querySelector(`#v-first .phone[data-seq="${x},${y}"]`);ph.dataset.i=k;show(ph,img([x,y][+k]));});
 const step=d=>{st.i+=d;renderFunnel();save();};
-document.getElementById("fphone").onclick=()=>step(1);document.getElementById("fnext").onclick=()=>step(1);document.getElementById("fprev").onclick=()=>step(-1);
+document.getElementById("fphone").onclick=e=>{if(busy)return;const q=seq()[st.i];if(likert(document.getElementById("fphone"),q,e))return;step(1);};document.getElementById("fnext").onclick=()=>step(1);document.getElementById("fprev").onclick=()=>step(-1);
 document.getElementById("fv").onchange=e=>{st.v=e.target.value;st.i=0;render();};
 document.getElementById("fjump").onchange=e=>{st.i=+e.target.value;renderFunnel();save();};
 document.getElementById("pw-a").onclick=()=>{st.pw="a";render();};document.getElementById("pw-b").onclick=()=>{st.pw="b";render();};document.getElementById("pw-s").onclick=()=>{st.pw="s";render();};
