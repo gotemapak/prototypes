@@ -65,13 +65,13 @@ main{padding:16px;display:flex;gap:24px;flex-wrap:wrap;justify-content:center;al
     </div>
     <div class="phone" id="fphone"></div>
     <div class="ctrl"><select id="fjump"></select></div>
-    <p class="note">Нажми на экран — следующий шаг (или ← →). В конце — пейвол выбранного вверху архетипа, потом «таймер истёк».</p>
+    <p class="note">Нажми на экран — следующий шаг (или ← →). В конце — пейвол выбранного вверху архетипа, потом «таймер истёк» и success после покупки.</p>
   </div>
 </main>
 
 <main id="v-paywall" class="hidden">
   <div class="col">
-    <div class="ctrl"><button id="pw-a" class="on">14a · пейвол</button><button id="pw-b">14b · таймер истёк</button></div>
+    <div class="ctrl"><button id="pw-a" class="on">14a · пейвол</button><button id="pw-b">14b · таймер истёк</button><button id="pw-s">15 · success</button></div>
     <div class="phone" id="pwphone"></div>
     <p class="note" id="pwnote"></p>
   </div>
@@ -94,11 +94,11 @@ main{padding:16px;display:flex;gap:24px;flex-wrap:wrap;justify-content:center;al
 <script>
 const A=[["sage","The Sage"],["explorer","The Explorer"],["free-spirit","The Free Spirit"],["creator","The Creator"],["entertainer","The Entertainer"],["leader","The Leader"],["visionary","The Visionary"],["caregiver","The Caregiver"],["loyal-friend","The Loyal Friend"],["romantic","The Romantic"]];
 const MID="Q1 Q2 Q3 Q4 Q5 Q6 Q7 Q8 Q9 Q10 03 Q11 Q12 Q13 Q14 Q15 04 Q16 Q17 Q18 Q19 Q20 05 Q21 Q22 Q23 Q24 Q25 06 Q26 Q27 Q28 Q29 Q30 07 08 09 10 11a 11b 12a 12b 12c 13".split(" ");
-const LABEL={"01":"Возраст","02":"Интро","B1":"Интро","B2":"Возраст","03":"Интерстишл 1","04":"Интерстишл 2","05":"Интерстишл 3","06":"Интерстишл 4","PW":"14a Пейвол","14b":"14b Таймер истёк"};
+const LABEL={"01":"Возраст","02":"Интро","B1":"Интро","B2":"Возраст","03":"Интерстишл 1","04":"Интерстишл 2","05":"Интерстишл 3","06":"Интерстишл 4","PW":"14a Пейвол","14b":"14b Таймер истёк","15":"Success после покупки"};
 const st={t:"first",a:"sage",v:"A",i:0,pw:"a"};
 const img=s=>`img/screens/${s}.jpg`;
-function seq(){return (st.v==="A"?["01","02"]:["B1","B2"]).concat(MID,["PW","14b"]);}
-function src(s){return s==="PW"?`img/paywall/${st.a}.jpg`:s==="14b"?"img/paywall/14b.jpg":img(s);}
+function seq(){return (st.v==="A"?["01","02"]:["B1","B2"]).concat(MID,["PW","14b","15"]);}
+function src(s){return s==="15"?img("15-"+st.a):s==="PW"?`img/paywall/${st.a}.jpg`:s==="14b"?"img/paywall/14b.jpg":img(s);}
 function name(){return A.find(x=>x[0]===st.a)[1];}
 function save(){location.replace("#"+[st.t,st.a,st.v,st.i,st.pw].join("/"));}
 function load(){const p=location.hash.slice(1).split("/");if(p[0])st.t=p[0];if(p[1]&&A.some(x=>x[0]===p[1]))st.a=p[1];if(p[2])st.v=p[2];if(p[3])st.i=+p[3]||0;if(p[4])st.pw=p[4];}
@@ -108,10 +108,10 @@ function renderFirst(){document.querySelectorAll("#v-first .phone").forEach(ph=>
 function renderFunnel(){const q=seq();st.i=Math.max(0,Math.min(st.i,q.length-1));const s=q[st.i];show(document.getElementById("fphone"),src(s));
  document.getElementById("fpos").textContent=`${st.i+1} / ${q.length}`;document.getElementById("fv").value=st.v;
  const j=document.getElementById("fjump");j.innerHTML=q.map((x,k)=>`<option value="${k}" ${k===st.i?"selected":""}>${k+1}. ${x==="PW"?"14a Пейвол · "+name():x+(LABEL[x]?" · "+LABEL[x]:"")}</option>`).join("");}
-function renderPaywall(){show(document.getElementById("pwphone"),st.pw==="a"?`img/paywall/${st.a}.jpg`:"img/paywall/14b.jpg");
- document.getElementById("pw-a").classList.toggle("on",st.pw==="a");document.getElementById("pw-b").classList.toggle("on",st.pw==="b");
+function renderPaywall(){show(document.getElementById("pwphone"),st.pw==="a"?`img/paywall/${st.a}.jpg`:st.pw==="s"?img("15-"+st.a):"img/paywall/14b.jpg");
+ document.getElementById("pw-a").classList.toggle("on",st.pw==="a");document.getElementById("pw-b").classList.toggle("on",st.pw==="b");document.getElementById("pw-s").classList.toggle("on",st.pw==="s");
  document.getElementById("certimg").src=`img/cert/${st.a}.jpg`;
- document.getElementById("pwnote").textContent=st.pw==="a"?`Пейвол для ${name()}. Прокрути экран вниз.`:"14b «таймер истёк» показан на примере The Creator: архетипные блоки в нём те же, что в 14a.";}
+ document.getElementById("pwnote").textContent=st.pw==="a"?`Пейвол для ${name()}. Прокрути экран вниз.`:st.pw==="s"?`Success после покупки для ${name()}: тот же экран, что в web-374, — сертификат и обложка отчёта меняются по архетипу. Ничего не продаём, только шаги: сертификат, PDF-отчёт, приложение, аккаунт.`:"14b «таймер истёк» показан на примере The Creator: архетипные блоки в нём те же, что в 14a.";}
 function renderPdf(){const pages=[...Array(14)].map((_,k)=>`img/report/the-${st.a}-p${String(k+1).padStart(2,"0")}.jpg`);
  document.getElementById("pages").innerHTML=pages.map((p,k)=>`<img id="pg${k}" src="${p}" loading="lazy" alt="стр. ${k+1}">`).join("");
  document.getElementById("thumbs").innerHTML=pages.map((p,k)=>`<img src="${p}" loading="lazy" onclick="document.getElementById('pg${k}').scrollIntoView({behavior:'smooth'})">`).join("");
@@ -126,7 +126,7 @@ const step=d=>{st.i+=d;renderFunnel();save();};
 document.getElementById("fphone").onclick=()=>step(1);document.getElementById("fnext").onclick=()=>step(1);document.getElementById("fprev").onclick=()=>step(-1);
 document.getElementById("fv").onchange=e=>{st.v=e.target.value;st.i=0;render();};
 document.getElementById("fjump").onchange=e=>{st.i=+e.target.value;renderFunnel();save();};
-document.getElementById("pw-a").onclick=()=>{st.pw="a";render();};document.getElementById("pw-b").onclick=()=>{st.pw="b";render();};
+document.getElementById("pw-a").onclick=()=>{st.pw="a";render();};document.getElementById("pw-b").onclick=()=>{st.pw="b";render();};document.getElementById("pw-s").onclick=()=>{st.pw="s";render();};
 document.getElementById("pw2pdf").onclick=e=>{e.preventDefault();st.t="pdf";render();};
 document.getElementById("pdf2pw").onclick=e=>{e.preventDefault();st.t="paywall";st.pw="a";render();};
 document.addEventListener("keydown",e=>{if(st.t!=="funnel"||e.target.tagName==="SELECT")return;if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1);});
