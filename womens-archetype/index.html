@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Women’s Archetype — прототип воронки (WEB-375)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;background:#eef1f7;color:#1b2333}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #dde3ee;padding:10px 16px}
+h1{font-size:16px;margin:0 0 8px}
+h1 small{font-weight:400;color:#6b7690;margin-left:6px}
+.tabs,.chips{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button,.chips button{border:1px solid #cdd5e4;background:#fff;border-radius:18px;padding:6px 12px;font:inherit;cursor:pointer}
+.tabs button.on{background:#1968FF;border-color:#1968FF;color:#fff}
+.chips{margin-top:8px}
+.chips button{padding:4px 10px;font-size:13px}
+.chips button.on{background:#1b2333;border-color:#1b2333;color:#fff}
+main{padding:16px;display:flex;gap:24px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+.phone{width:393px;max-width:100%;height:852px;max-height:calc(100vh - 150px);overflow-y:auto;border-radius:28px;background:#fff;box-shadow:0 8px 30px rgba(20,40,90,.15);border:6px solid #1b2333}
+.phone img{display:block;width:100%}
+.col{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cap{font-weight:600}
+.note{color:#6b7690;font-size:13px;max-width:393px}
+.ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+.ctrl button,.ctrl select,.ctrl a{border:1px solid #cdd5e4;background:#fff;border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer;color:inherit;text-decoration:none}
+.ctrl a.pri{background:#1968FF;color:#fff;border-color:#1968FF}
+.side{max-width:360px}
+.side img{width:100%;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.pages{display:flex;flex-direction:column;gap:12px;max-width:760px;width:100%}
+.pages img{width:100%;box-shadow:0 2px 12px rgba(20,40,90,.12);background:#fff}
+.thumbs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;width:180px;position:sticky;top:130px}
+.thumbs img{width:100%;cursor:pointer;border:1px solid #dde3ee}
+.hidden{display:none!important}
+.pill{display:inline-block;background:#e6eeff;color:#1968FF;border-radius:10px;padding:1px 8px;font-size:12px;margin-left:6px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Women’s Archetype · Brain AI <small>прототип воронки WEB-375, экраны из Figma</small></h1>
+  <div class="tabs" id="tabs">
+    <button data-t="first">Тест первого экрана</button>
+    <button data-t="funnel">Воронка</button>
+    <button data-t="paywall">Пейвол по архетипам</button>
+    <button data-t="pdf">PDF-отчёт</button>
+  </div>
+  <div class="chips" id="chips"></div>
+</header>
+
+<main id="v-first">
+  <div class="col"><div class="cap">A · сначала возраст <span class="pill">01 → 02</span></div>
+    <div class="phone" data-seq="01,02"></div>
+    <div class="ctrl"><button data-go="01,02,0">01 Возраст</button><button data-go="01,02,1">02 Интро</button></div></div>
+  <div class="col"><div class="cap">B · сначала интро <span class="pill">B1 → B2</span></div>
+    <div class="phone" data-seq="B1,B2"></div>
+    <div class="ctrl"><button data-go="B1,B2,0">B1 Интро</button><button data-go="B1,B2,1">B2 Возраст</button></div></div>
+  <p class="note" style="flex-basis:100%;text-align:center">Нажми на экран — следующий шаг. После этих двух экранов обе версии идут в одинаковый квиз.</p>
+</main>
+
+<main id="v-funnel" class="hidden">
+  <div class="col">
+    <div class="ctrl">
+      <select id="fv"><option value="A">Версия A (01 → 02)</option><option value="B">Версия B (B1 → B2)</option></select>
+      <button id="fprev">← Назад</button><span id="fpos"></span><button id="fnext">Далее →</button>
+    </div>
+    <div class="phone" id="fphone"></div>
+    <div class="ctrl"><select id="fjump"></select></div>
+    <p class="note">Нажми на экран — следующий шаг (или ← →). В конце — пейвол выбранного вверху архетипа, потом «таймер истёк».</p>
+  </div>
+</main>
+
+<main id="v-paywall" class="hidden">
+  <div class="col">
+    <div class="ctrl"><button id="pw-a" class="on">14a · пейвол</button><button id="pw-b">14b · таймер истёк</button></div>
+    <div class="phone" id="pwphone"></div>
+    <p class="note" id="pwnote"></p>
+  </div>
+  <div class="col side">
+    <div class="cap">Что меняется по архетипу</div>
+    <p class="note">Верх: «You are The …», обложка отчёта, «Who is The …», сильные стороны, how your mind works. Ниже: обложка и текст про PDF, сертификат «Your Archetype Certificate».</p>
+    <img id="certimg" alt="">
+    <div class="ctrl" style="margin-top:8px"><a id="pw2pdf" href="#">PDF-отчёт этого архетипа →</a></div>
+  </div>
+</main>
+
+<main id="v-pdf" class="hidden">
+  <div class="thumbs" id="thumbs"></div>
+  <div class="col" style="flex:1;max-width:760px">
+    <div class="ctrl"><span class="cap" id="pdfname"></span><a class="pri" id="pdfdl" href="#" target="_blank">Открыть PDF</a><a id="pdf2pw" href="#">Пейвол этого архетипа →</a></div>
+    <div class="pages" id="pages"></div>
+  </div>
+</main>
+
+<script>
+const A=[["sage","The Sage"],["explorer","The Explorer"],["free-spirit","The Free Spirit"],["creator","The Creator"],["entertainer","The Entertainer"],["leader","The Leader"],["visionary","The Visionary"],["caregiver","The Caregiver"],["loyal-friend","The Loyal Friend"],["romantic","The Romantic"]];
+const MID="Q1 Q2 Q3 Q4 Q5 Q6 Q7 Q8 Q9 Q10 03 Q11 Q12 Q13 Q14 Q15 04 Q16 Q17 Q18 Q19 Q20 05 Q21 Q22 Q23 Q24 Q25 06 Q26 Q27 Q28 Q29 Q30 07 08 09 10 11a 11b 12a 12b 12c 13".split(" ");
+const LABEL={"01":"Возраст","02":"Интро","B1":"Интро","B2":"Возраст","03":"Интерстишл 1","04":"Интерстишл 2","05":"Интерстишл 3","06":"Интерстишл 4","PW":"14a Пейвол","14b":"14b Таймер истёк"};
+const st={t:"first",a:"sage",v:"A",i:0,pw:"a"};
+const img=s=>`img/screens/${s}.jpg`;
+function seq(){return (st.v==="A"?["01","02"]:["B1","B2"]).concat(MID,["PW","14b"]);}
+function src(s){return s==="PW"?`img/paywall/${st.a}.jpg`:s==="14b"?"img/paywall/14b.jpg":img(s);}
+function name(){return A.find(x=>x[0]===st.a)[1];}
+function save(){location.replace("#"+[st.t,st.a,st.v,st.i,st.pw].join("/"));}
+function load(){const p=location.hash.slice(1).split("/");if(p[0])st.t=p[0];if(p[1]&&A.some(x=>x[0]===p[1]))st.a=p[1];if(p[2])st.v=p[2];if(p[3])st.i=+p[3]||0;if(p[4])st.pw=p[4];}
+function chips(){const c=document.getElementById("chips");c.innerHTML=A.map(([k,n])=>`<button data-a="${k}" class="${k===st.a?"on":""}">${n}</button>`).join("");c.classList.toggle("hidden",st.t==="first");}
+function show(ph,s){ph.innerHTML=`<img src="${s}" alt="">`;ph.scrollTop=0;}
+function renderFirst(){document.querySelectorAll("#v-first .phone").forEach(ph=>{if(!ph.dataset.i)ph.dataset.i=0;const q=ph.dataset.seq.split(",");show(ph,img(q[+ph.dataset.i]));ph.onclick=()=>{ph.dataset.i=(+ph.dataset.i+1)%q.length;show(ph,img(q[+ph.dataset.i]));};});}
+function renderFunnel(){const q=seq();st.i=Math.max(0,Math.min(st.i,q.length-1));const s=q[st.i];show(document.getElementById("fphone"),src(s));
+ document.getElementById("fpos").textContent=`${st.i+1} / ${q.length}`;document.getElementById("fv").value=st.v;
+ const j=document.getElementById("fjump");j.innerHTML=q.map((x,k)=>`<option value="${k}" ${k===st.i?"selected":""}>${k+1}. ${x==="PW"?"14a Пейвол · "+name():x+(LABEL[x]?" · "+LABEL[x]:"")}</option>`).join("");}
+function renderPaywall(){show(document.getElementById("pwphone"),st.pw==="a"?`img/paywall/${st.a}.jpg`:"img/paywall/14b.jpg");
+ document.getElementById("pw-a").classList.toggle("on",st.pw==="a");document.getElementById("pw-b").classList.toggle("on",st.pw==="b");
+ document.getElementById("certimg").src=`img/cert/${st.a}.jpg`;
+ document.getElementById("pwnote").textContent=st.pw==="a"?`Пейвол для ${name()}. Прокрути экран вниз.`:"14b «таймер истёк» показан на примере The Creator: архетипные блоки в нём те же, что в 14a.";}
+function renderPdf(){const pages=[...Array(14)].map((_,k)=>`img/report/the-${st.a}-p${String(k+1).padStart(2,"0")}.jpg`);
+ document.getElementById("pages").innerHTML=pages.map((p,k)=>`<img id="pg${k}" src="${p}" loading="lazy" alt="стр. ${k+1}">`).join("");
+ document.getElementById("thumbs").innerHTML=pages.map((p,k)=>`<img src="${p}" loading="lazy" onclick="document.getElementById('pg${k}').scrollIntoView({behavior:'smooth'})">`).join("");
+ document.getElementById("pdfname").textContent=`${name()} · 14 страниц A4`;document.getElementById("pdfdl").href=`pdf/the-${st.a}.pdf`;}
+function render(){document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===st.t));
+ ["first","funnel","paywall","pdf"].forEach(t=>document.getElementById("v-"+t).classList.toggle("hidden",t!==st.t));chips();
+ ({first:renderFirst,funnel:renderFunnel,paywall:renderPaywall,pdf:renderPdf})[st.t]();save();}
+document.getElementById("tabs").onclick=e=>{if(e.target.dataset.t){st.t=e.target.dataset.t;render();window.scrollTo(0,0);}};
+document.getElementById("chips").onclick=e=>{if(e.target.dataset.a){st.a=e.target.dataset.a;render();}};
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const [x,y,k]=b.dataset.go.split(",");const ph=document.querySelector(`#v-first .phone[data-seq="${x},${y}"]`);ph.dataset.i=k;show(ph,img([x,y][+k]));});
+const step=d=>{st.i+=d;renderFunnel();save();};
+document.getElementById("fphone").onclick=()=>step(1);document.getElementById("fnext").onclick=()=>step(1);document.getElementById("fprev").onclick=()=>step(-1);
+document.getElementById("fv").onchange=e=>{st.v=e.target.value;st.i=0;render();};
+document.getElementById("fjump").onchange=e=>{st.i=+e.target.value;renderFunnel();save();};
+document.getElementById("pw-a").onclick=()=>{st.pw="a";render();};document.getElementById("pw-b").onclick=()=>{st.pw="b";render();};
+document.getElementById("pw2pdf").onclick=e=>{e.preventDefault();st.t="pdf";render();};
+document.getElementById("pdf2pw").onclick=e=>{e.preventDefault();st.t="paywall";st.pw="a";render();};
+document.addEventListener("keydown",e=>{if(st.t!=="funnel"||e.target.tagName==="SELECT")return;if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1);});
+window.addEventListener("hashchange",()=>{load();render();});
+load();render();
+</script>
+</body>
+</html>
