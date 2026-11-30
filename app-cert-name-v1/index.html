@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Certificate Name Screen</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@300;700&display=swap" rel="stylesheet">
 <style>
   /* Прототип экрана онбординга Brain AI app: имя для будущих сертификатов с живым превью.
      Сертификат — IQ-сертификат веба (test-1), имя вместо email. */
@@ -50,18 +50,19 @@
   .dots { position: absolute; display: grid; grid-template-columns: repeat(4, 14px); gap: 16px; }
   .dots i { width: 14px; height: 14px; border-radius: 50%; background: #1a3cff; display: block; }
   .d1 { left: 40px; top: 40px; } .d2 { right: 40px; bottom: 40px; }
-  .cb { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: 80px 140px 0; text-align: center; }
-  .cb h2 { font-size: 92px; line-height: 1; margin: 0; font-weight: 900; color: #1a3cff; letter-spacing: .02em; }
-  .pill { margin-top: 18px; background: #1a3cff; color: #fff; font-weight: 800; letter-spacing: .06em; font-size: 22px; padding: 12px 34px; border-radius: 16px; }
-  .awd { margin-top: 34px; font-size: 22px; }
-  .cname { font-family: "Great Vibes", cursive; font-size: 72px; line-height: 1.1; margin-top: 10px; min-width: 560px; min-height: 86px; border-bottom: 2px solid #cdd5e3; padding-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 840px; }
+  .cert { font-family: Poppins, Arial, sans-serif; }
+  .cb { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: 96px 150px 0; text-align: center; }
+  .cb h2 { font-size: 84px; line-height: 1; margin: 0; font-weight: 700; color: #1a3cff; letter-spacing: .04em; }
+  .pill { margin-top: 20px; background: #1a3cff; color: #fff; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 22px; line-height: 1.2; padding: 13px 38px; border-radius: 16px; white-space: nowrap; }
+  .awd { margin-top: 64px; font-size: 22px; font-weight: 300; }
+  .cname { width: 720px; margin-top: 14px; font-size: 48px; line-height: 1.3; font-weight: 700; border-bottom: 2px solid #cdd5e3; padding-bottom: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 72px; }
   .cname.empty { color: #b3bccd; }
-  .conf { margin-top: 16px; font-size: 20px; line-height: 1.45; color: #26314b; }
-  .score { margin-top: 10px; font-size: 34px; font-weight: 800; }
-  .meta { position: absolute; left: 190px; right: 190px; bottom: 96px; display: flex; justify-content: space-between; font-size: 14px; color: #596179; }
-  .meta b { color: #131a35; font-size: 18px; display: block; margin-top: 4px; }
-  .brand { position: absolute; left: 0; right: 0; bottom: 36px; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 800; font-size: 20px; }
-  .brand img { height: 30px; }
+  .conf { margin-top: 48px; font-size: 22px; font-weight: 300; }
+  .score { margin-top: 14px; width: 720px; font-size: 76px; line-height: 1.2; font-weight: 700; color: #1a3cff; }
+  .meta { position: absolute; left: 0; right: 0; bottom: 110px; text-align: center; font-size: 14px; font-weight: 300; letter-spacing: .08em; color: #596179; }
+  .meta b { display: block; margin-top: 4px; font-size: 20px; font-weight: 700; letter-spacing: 0; color: #131a35; }
+  .brand { position: absolute; left: 0; right: 0; bottom: 40px; display: flex; align-items: center; justify-content: center; gap: 12px; font-weight: 700; font-size: 22px; }
+  .brand img { height: 34px; }
 </style>
 </head>
 <body>
@@ -82,13 +83,13 @@
           <div class="dots d2"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div class="cb">
             <h2>CERTIFICATE</h2>
-            <div class="pill">IQ TEST COMPLETED</div>
-            <div class="awd">This certificate is awarded to</div>
+            <div class="pill">IQ Test</div>
+            <div class="awd">This certificate was awarded to</div>
             <div class="cname empty" id="cname">Your Name</div>
-            <div class="conf">For completing the Brain AI IQ Test</div>
-            <div class="score">IQ Score: ???</div>
+            <div class="conf">for completing the test with the result</div>
+            <div class="score">89</div>
           </div>
-          <div class="meta"><div>CERTIFICATE SERIAL NUMBER<b>622771</b></div><div style="text-align:right">DATE<b id="cdate"></b></div></div>
+          <div class="meta">DATE<b id="cdate"></b></div>
           <div class="brand"><img src="logo.svg" alt="">Brain AI</div>
         </div>
       </div>
