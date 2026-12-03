@@ -50,6 +50,7 @@
     '.dm-tools button.on{background:#e8603c}' +
     '.dm-mail{text-align:center;font-size:15px;color:#596179;margin:10px 0 0}.dm-mail b{color:#17213a}' +
     '.dm-paid{display:table;margin:0 auto 14px;background:#eef3ff;border-radius:10px;padding:8px 14px;font-weight:600;color:#1b4fc4}' +
+    '.kit-image--plain[src*="fact-seniors"]{border-radius:16px}' +
     '.dm-step{text-align:center}.dm-step__n{font-size:22px;font-weight:700;color:#131a35;margin-bottom:2px}.dm-step .kit-image{width:100%;border-radius:14px;margin:12px 0}' +
     '.dm-step .kit-btn{display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:14px}' +
     '.dm-step__ic{width:64px;height:64px;border-radius:50%;background:#eef3ff;display:flex;align-items:center;justify-content:center;font-size:30px;margin:12px auto}' +
@@ -133,7 +134,7 @@
       { id: 'fact', type: 'interstitial', progress: true, stat: '25%',
         title: 'Brain training is linked to a <span>lower risk of dementia</span>',
         text: 'In a 20-year NIH-funded study, people who did targeted brain training had a 25% lower risk of dementia. Just a few minutes a day makes a difference.',
-        source: 'Source: Johns Hopkins Medicine, ACTIVE study', imagePlaceholder: 'Иллюстрация: человек 70+ с телефоном, график вверх', imageStyle: 'plain', imagePosition: 'top',
+        source: 'Source: Johns Hopkins Medicine, ACTIVE study', image: 'img/fact-seniors.jpg', imageStyle: 'plain', imagePosition: 'top',
         cta: 'Continue' },
       q('q11', 'A porter has 3 boxes: 20kg, 40kg, 60kg. The lift limit per trip is 70kg. Minimum trips to move all boxes?', ['1', '2', '3', 'Impossible']),
       q('q12', 'Which is larger, 17 × 3 or 45 + 8?', [{ value: '17x3', label: '17 × 3' }, { value: '45+8', label: '45 + 8' }, { value: 'equal', label: 'Equal' }, { value: 'cant', label: 'Can’t tell' }]),
@@ -160,7 +161,7 @@
         privacy: 'Next, you’ll choose where we send your report.' },
 
       { id: 'social', type: 'interstitial', title: '<span>5+ Million People</span> Have Discovered Their Dementia Risk with [Company]',
-        imagePlaceholder: 'Коллаж аватаров — как в макете', imageStyle: 'plain',
+        image: 'img/avatars-collage.png', imageStyle: 'plain',
         trust: [{ icon: '👥', text: '<b>125 Users</b> Took Their Test Today.' }, { icon: '⭐', text: 'Trusted by a Community of Over <b>5 Million</b>' }] },
 
       { id: 'loader', type: 'loader', title: 'Calculating your <span>Dementia Risk...</span>', stepDuration: 1500,
